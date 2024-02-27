@@ -40,25 +40,25 @@ Extract to /var/www
 Define Apache user as owner
 `sudo chown www-data /var/www/glpi/ -R`
 
-* Folder : /etc/glpi
+1. Folder : /etc/glpi
 `sudo mkdir /etc/glpi`
 `sudo chown www-data /etc/glpi/`
 
 Move config to folder
 `sudo mv /var/www/glpi/config /etc/glpi`
 
-* Folder : /var/lib/glpi
+2. Folder : /var/lib/glpi
 `sudo mkdir /var/lib/glpi`
 `sudo chown www-data /var/lib/glpi/`
 
 Move files to folder
 `sudo mv /var/www/glpi/files /var/lib/glpi`
 
-* Folder : /var/log/glpi
+3. Folder : /var/log/glpi
 `sudo mkdir /var/log/glpi`
 `sudo chown www-data /var/log/glpi`
 
-* Create config files
+4. Create config files
 `sudo nano /var/www/glpi/inc/downstream.php`
 
 Add code :
@@ -82,7 +82,8 @@ In my case, the file is called "glpi.local.conf" in reference to the domain name
 `sudo nano /etc/apache2/sites-available/glpi.local.tech.conf`
 
 Config :
-`<VirtualHost *:80>
+```
+<VirtualHost *:80>
     ServerName glpi.local.tech
 
     DocumentRoot /var/www/glpi/public
@@ -100,7 +101,8 @@ Config :
         RewriteCond %{REQUEST_FILENAME} !-f
         RewriteRule ^(.*)$ index.php [QSA,L]
     </Directory>
-</VirtualHost>`
+</VirtualHost>
+```
 
 New Apache site :
 `sudo a2ensite glpi.local.tech.conf`
